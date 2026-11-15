@@ -13,7 +13,29 @@ const SPECIAL_SPACE_PATTERN = /[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/gu;
 
 export async function loadLexicon(source = DEFAULT_LEXICON) {
   const contents = await readFile(source, "utf8");
-  return JSON.parse(contents);
+  const lexicon = JSON.parse(contents);
+  const categories = new Set([
+    "temporal-filler", "inflated-purpose", "metadiscourse",
+    "mechanical-transition", "formulaic-closing", "empty-intensifier",
+    "stock-metaphor", "generic-opening", "formulaic-contrast",
+  ]);
+  const phrases = new Set();
+  const nonEmpty = (value) => typeof value === "string" && value.trim().length > 0;
+  if (!lexicon || lexicon.language !== "es" || !nonEmpty(lexicon.purpose) ||
+      !Array.isArray(lexicon.entries) || lexicon.entries.length === 0) {
+    throw new Error("Invalid Spanish lexicon: expected language es, purpose and non-empty entries");
+  }
+  for (const [index, entry] of lexicon.entries.entries()) {
+    const phrase = nonEmpty(entry?.phrase) ? entry.phrase.toLocaleLowerCase("es") : null;
+    if (!phrase || phrases.has(phrase) || !categories.has(entry.category) ||
+        !["replace", "review"].includes(entry.action) ||
+        (entry.action === "replace" && !nonEmpty(entry.replacement)) ||
+        (entry.replacement !== undefined && !nonEmpty(entry.replacement))) {
+      throw new Error(`Invalid Spanish lexicon: entry ${index + 1}`);
+    }
+    phrases.add(phrase);
+  }
+  return lexicon;
 }
 
 function escapeRegExp(value) {
@@ -35,37 +57,48 @@ function preserveCapitalization(match, replacement) {
   return replacement;
 }
 
-function protectSegments(text) {
-  const protectedSegments = [];
-  let value = text;
+function protectSegments(text, protectedTerms) {
+  if (!Array.isArray(protectedTerms) ||
+      protectedTerms.some((term) => typeof term !== "string" || term.length === 0)) {
+    throw new Error("protectedTerms must be an array of non-empty literals");
+  }
+  const ranges = [];
   const patterns = [
     /```[\s\S]*?```/g,
     /`[^`\r\n]+`/g,
     /(?:https?:\/\/|www\.)[^\s<>()]+/giu,
   ];
-
   for (const pattern of patterns) {
-    value = value.replace(pattern, (segment) => {
-      const token = `\uE000ESCRIBEHUMANO${protectedSegments.length}\uE001`;
-      protectedSegments.push(segment);
-      return token;
-    });
+    for (const match of text.matchAll(pattern)) {
+      ranges.push([match.index, match.index + match[0].length]);
+    }
   }
-
-  return {
-    text: value,
-    restore(valueToRestore) {
-      return valueToRestore.replace(
-        /\uE000ESCRIBEHUMANO(\d+)\uE001/g,
-        (_, index) => protectedSegments[Number(index)],
-      );
-    },
-  };
+  for (const term of protectedTerms) {
+    for (let start = text.indexOf(term); start !== -1; start = text.indexOf(term, start + 1)) {
+      ranges.push([start, start + term.length]);
+    }
+  }
+  ranges.sort((left, right) => left[0] - right[0]);
+  const merged = [];
+  for (const range of ranges) {
+    const previous = merged.at(-1);
+    if (previous && range[0] <= previous[1]) previous[1] = Math.max(previous[1], range[1]);
+    else merged.push([...range]);
+  }
+  const segments = [];
+  let cursor = 0;
+  for (const [start, end] of merged) {
+    segments.push({ text: text.slice(cursor, start), protected: false });
+    segments.push({ text: text.slice(start, end), protected: true });
+    cursor = end;
+  }
+  segments.push({ text: text.slice(cursor), protected: false });
+  return segments;
 }
 
 export function cleanText(text, lexicon, options = {}) {
-  const { applyLexicon = false } = options;
-  const protectedText = protectSegments(text);
+  const { applyLexicon = false, protectedTerms = [] } = options;
+  const segments = protectSegments(text, protectedTerms);
   const report = {
     invisibleCharacters: 0,
     normalizedSpaces: 0,
@@ -73,38 +106,40 @@ export function cleanText(text, lexicon, options = {}) {
     lexiconMatches: [],
   };
 
-  let cleaned = protectedText.text.replace(INVISIBLE_PATTERN, () => {
-    report.invisibleCharacters += 1;
-    return "";
-  });
-
-  cleaned = cleaned.replace(SPECIAL_SPACE_PATTERN, () => {
-    report.normalizedSpaces += 1;
-    return " ";
-  });
+  for (const segment of segments) {
+    if (segment.protected) continue;
+    segment.text = segment.text.replace(INVISIBLE_PATTERN, () => {
+      report.invisibleCharacters += 1;
+      return "";
+    }).replace(SPECIAL_SPACE_PATTERN, () => {
+      report.normalizedSpaces += 1;
+      return " ";
+    });
+  }
 
   for (const entry of lexicon.entries ?? []) {
     const pattern = phrasePattern(entry.phrase);
-    const matches = [...cleaned.matchAll(pattern)];
-    if (matches.length === 0) continue;
-
-    if (applyLexicon && entry.action === "replace" && entry.replacement) {
-      cleaned = cleaned.replace(pattern, (match) => {
-        report.lexiconReplacements += 1;
-        return preserveCapitalization(match, entry.replacement);
-      });
-      continue;
+    let count = 0;
+    const replace = applyLexicon && entry.action === "replace" && entry.replacement;
+    for (const segment of segments) {
+      if (segment.protected) continue;
+      if (replace) {
+        segment.text = segment.text.replace(pattern, (match) => {
+          report.lexiconReplacements += 1;
+          return preserveCapitalization(match, entry.replacement);
+        });
+      } else count += [...segment.text.matchAll(pattern)].length;
     }
-
+    if (count === 0) continue;
     report.lexiconMatches.push({
       phrase: entry.phrase,
       category: entry.category,
-      count: matches.length,
+      count,
       suggestion: entry.replacement ?? null,
     });
   }
 
-  return { text: protectedText.restore(cleaned), report };
+  return { text: segments.map((segment) => segment.text).join(""), report };
 }
 
 function parseArguments(argumentsList) {
@@ -113,12 +148,21 @@ function parseArguments(argumentsList) {
     input: null,
     output: null,
     report: false,
+    protectedTerms: [],
   };
 
   for (let index = 0; index < argumentsList.length; index += 1) {
     const argument = argumentsList[index];
     if (argument === "--apply-lexicon") options.applyLexicon = true;
     else if (argument === "--report") options.report = true;
+    else if (argument === "--protect") {
+      const term = argumentsList[index + 1];
+      if (!term || term.startsWith("--")) {
+        throw new Error("--protect requires a non-empty literal");
+      }
+      options.protectedTerms.push(term);
+      index += 1;
+    }
     else if (argument === "--output" || argument === "-o") {
       const output = argumentsList[index + 1];
       if (!output || output.startsWith("-")) {
@@ -132,7 +176,7 @@ function parseArguments(argumentsList) {
 
   if (!options.input) {
     throw new Error(
-      "Usage: node scripts/humanize.mjs <input> [-o output] [--report] [--apply-lexicon]",
+      "Usage: node scripts/humanize.mjs <input> [-o output] [--report] [--apply-lexicon] [--protect literal]...",
     );
   }
   return options;

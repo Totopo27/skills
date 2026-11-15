@@ -24,7 +24,7 @@ Cargar esta skill cuando:
 2. **Concreción verificable**: Prefiere detalles relevantes y autorizados; no conviertas vaguedad en falsa precisión.
 3. **Léxico contextual**: Trata `references/spanish-lexicon.json` como señales de revisión. Sustituye automáticamente solo entradas marcadas `replace` y solo si el sentido se conserva.
 4. **Tipografía legítima**: No elimines rayas, comillas curvas, elipsis o viñetas por considerarlas huellas de IA. Corrige únicamente abuso, inconsistencia o petición explícita.
-5. **Código y destinos intactos**: Preserva URLs, código, citas textuales, nombres propios y terminología técnica durante la limpieza.
+5. **Código y destinos intactos**: Preserva URLs, código, citas textuales, nombres propios y terminología técnica. Antes de usar el limpiador, declara los fragmentos literales con `--protect`; solo URLs y código se detectan automáticamente.
 6. **Afirmación honesta**: La limpieza reduce artefactos y fórmulas; nunca promete autoría humana, indetectabilidad ni un resultado en detectores externos.
 7. **Reglas por modo**: Aplica StoryScope solo a narrativa. No impongas anacronías, subtramas, diálogo o finales abiertos a ensayo, periodismo, documentación o copy.
 
@@ -59,3 +59,5 @@ Cargar esta skill cuando:
 - [Perfil de voz](references/voice-profile.md): Audiencia, registro, límites y evidencia autorizada.
 - [Limpieza mecánica](references/mechanical-cleanup.md): Uso y límites del limpiador conservador.
 - [Léxico español](references/spanish-lexicon.json): Señales contextuales y sustituciones seguras editables.
+- [Edición del léxico](references/lexicon-authoring.md): Cargar antes de añadir o modificar reglas; define validación, ejemplos y contraejemplos.
+- [Limpiador](scripts/humanize.mjs) y [pruebas](scripts/humanize.test.mjs): Ejecutar las pruebas al cambiar reglas o comportamiento.
