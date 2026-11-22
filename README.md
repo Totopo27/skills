@@ -14,6 +14,12 @@ Sin prosa de relleno ni manuales de autoayuda para modelos de lenguaje: cada car
 
 ---
 
+### Evaluación de Skills
+
+* [**`skill-intake`**](skills/intake/): Evalúa si una skill externa encaja en tu proyecto y en la colección que ya usas. Revisa requisitos, duplicaciones y conflictos, y justifica el veredicto con evidencia. Es de solo lectura: no instala, adapta ni modifica archivos.
+
+---
+
 ### Framework de Naming para Marcas
 
 Metodología de seis etapas consecutivas para crear nombres de producto o empresa, blindar su registro de marca y defenderlos frente a objeciones de clientes.
