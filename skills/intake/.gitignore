@@ -1,0 +1,2 @@
+# Keep local validation history and captured runtime data out of publication.
+/test-results/

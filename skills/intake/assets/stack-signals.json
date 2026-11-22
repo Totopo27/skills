@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "purpose": "Declarative project evidence. Each entry names detection signals and the expectations a candidate skill must account for when it touches that technology. Copied in shape from distribution tools that map technology to skill selection; here the mapping is inverted: technology to expectations to verify.",
+  "technologies": [
+    {
+      "id": "node",
+      "detect": {
+        "packages": ["node"],
+        "configFiles": [".nvmrc", ".node-version", "package.json"]
+      },
+      "expect": ["runtime version pinned", "package manager named", "lockfile present"]
+    },
+    {
+      "id": "typescript",
+      "detect": {
+        "packages": ["typescript"],
+        "configFiles": ["tsconfig.json", "tsconfig.base.json"]
+      },
+      "expect": ["module resolution and target", "type-check command", "strictness level"]
+    },
+    {
+      "id": "react",
+      "detect": {
+        "packages": ["react", "react-dom"]
+      },
+      "expect": ["component conventions", "rendering mode", "state tooling"]
+    },
+    {
+      "id": "nextjs",
+      "detect": {
+        "packages": ["next"],
+        "configFiles": ["next.config.js", "next.config.mjs", "next.config.ts"]
+      },
+      "expect": ["router flavor", "server versus client boundary", "cache semantics"]
+    },
+    {
+      "id": "vue",
+      "detect": {
+        "packages": ["vue"],
+        "configFiles": ["vite.config.ts", "nuxt.config.ts"]
+      },
+      "expect": ["composition versus options API", "reactivity model", "store choice"]
+    },
+    {
+      "id": "astro",
+      "detect": {
+        "packages": ["astro"],
+        "configFiles": ["astro.config.mjs", "astro.config.ts"]
+      },
+      "expect": ["islands usage", "rendering mode", "content collections"]
+    },
+    {
+      "id": "tailwind",
+      "detect": {
+        "packages": ["tailwindcss"],
+        "configFiles": ["tailwind.config.js", "tailwind.config.ts"]
+      },
+      "expect": ["major version", "design token source", "extraction convention"]
+    },
+    {
+      "id": "vitest",
+      "detect": {
+        "packages": ["vitest"],
+        "configFiles": ["vitest.config.ts"]
+      },
+      "expect": ["test location convention", "runner command", "coverage policy"]
+    },
+    {
+      "id": "playwright",
+      "detect": {
+        "packages": ["@playwright/test"],
+        "configFiles": ["playwright.config.ts"]
+      },
+      "expect": ["browser targets", "base URL", "fixture strategy"]
+    },
+    {
+      "id": "python",
+      "detect": {
+        "configFiles": ["pyproject.toml", "requirements.txt", "poetry.lock", "uv.lock"]
+      },
+      "expect": ["interpreter version", "dependency manager", "test runner", "lint tooling"]
+    },
+    {
+      "id": "go",
+      "detect": {
+        "configFiles": ["go.mod", "go.sum"]
+      },
+      "expect": ["module path", "toolchain version", "test conventions"]
+    },
+    {
+      "id": "dotnet",
+      "detect": {
+        "fileExtensions": [".csproj", ".sln"]
+      },
+      "expect": ["target framework", "solution layout", "test project naming"]
+    }
+  ]
+}
