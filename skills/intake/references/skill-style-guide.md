@@ -191,7 +191,7 @@ Conversation language and artifact language are separate: answer in the user's l
 
 ## 11. Supporting Files
 
-- `references/`: concepts, edge cases, long command catalogues, the companion index.
+- `references/`: concepts, edge cases, long command catalogues, an optional companion index.
 - `assets/`: templates, schemas, fixtures, non-executable examples.
 - `scripts/`: only when the skill declares each script's purpose, prerequisites, inputs, outputs, and side effects. Build commands as argument lists; never `shell=True` or `curl | sh`.
 - Every referenced file MUST exist with matching case. Removing a file means removing its references.

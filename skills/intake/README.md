@@ -1,6 +1,6 @@
 # intake
 
-A read-only skill evaluator, declared version 1.2, with supporting procedures,
+A read-only skill evaluator, declared version 1.2.1, with supporting procedures,
 templates, license, and documented validation limits.
 
 ## Start here
@@ -37,6 +37,13 @@ Review its evidence and verdict before acting on its recommendation.
 
 ## Change log
 
+- `1.2.1`: fixed two 1.2 inconsistencies found by a `lab` audit (unknown version is
+  reported as `unknown`; a link-check stop is defined as `PARTIAL` in the template),
+  qualified procedure section references, scoped the link check from the filesystem
+  root for external paths, marked the companion index optional in the guide, and
+  recorded the 1.2 safety cases as `unverified` contract tests. The activation contract
+  now excludes auditing or improving skills already in the collection (routed to `lab`)
+  and treats a skill with no source signal as external.
 - `1.2`: aligned frontmatter `name` to `intake`; moved untrusted-input, no-follow
   link check, URL network consent, redaction, and closed G7 fallback into `SKILL.md`;
   wired `assets/stack-signals.json`; removed orphan `Recommended depth` and

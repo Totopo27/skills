@@ -89,4 +89,6 @@ Status: SUCCESS | PARTIAL | FAILED
 - `PARTIAL`: verdict reached, but at least one input the verdict depends on rests on
   named missing evidence. A `missing` row that this report explicitly rules
   non-deciding does not by itself force `PARTIAL`.
+- `PARTIAL` also covers a stop before reading because the link check could not be
+  completed; no verdict is returned.
 - `FAILED`: the candidate could not be read, or no verdict was possible.

@@ -6,7 +6,7 @@ Detail for `SKILL.md`. Read this before inspecting local paths or assigning a ve
 
 Before reading a local candidate file or directory, check for symbolic links, junctions, or reparse points without following them:
 
-1. Drop any trailing slash first. Check the candidate path and its components without following links:
+1. Drop any trailing slash first. Check each path component, from the filesystem root for external paths or from the workspace root otherwise, through the candidate, without following links:
    - Linux/macOS: `test -L <path>`
    - PowerShell: `(Get-Item <path>).LinkType` (catches symlinks and junctions)
 2. If the candidate is a directory, list links inside it without following them:
