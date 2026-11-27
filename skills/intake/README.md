@@ -1,6 +1,6 @@
-# skill-intake
+# intake
 
-A read-only skill evaluator, declared version 1.1, with supporting procedures,
+A read-only skill evaluator, declared version 1.2, with supporting procedures,
 templates, license, and documented validation limits.
 
 ## Start here
@@ -8,8 +8,11 @@ templates, license, and documented validation limits.
 | Path | Purpose |
 |---|---|
 | [SKILL.md](SKILL.md) | Active skill entry point, rules, and ordered decision gates |
-| [references/](references/) | Decision procedure, normative style guide, contract tests, and companion index |
-| [assets/](assets/) | Verdict template and stack signals |
+| [references/intake-procedure.md](references/intake-procedure.md) | Preflight link check, extraction, comparison, decision, and recreate plan rules |
+| [references/skill-style-guide.md](references/skill-style-guide.md) | Bundled normative style guide (fallback when the project has no `docs/skill-style-guide.md`) |
+| [references/contract-tests.md](references/contract-tests.md) | Validation record and unverified cases (not loaded during runtime evaluations) |
+| [assets/verdict-template.md](assets/verdict-template.md) | Output shape and status definitions |
+| [assets/stack-signals.json](assets/stack-signals.json) | Declarative project-evidence signals for listed technologies |
 | [LICENSE](LICENSE) | MIT license text for this package |
 
 The skill evaluates a supplied candidate against project evidence and a selected
@@ -29,9 +32,16 @@ Review its evidence and verdict before acting on its recommendation.
   support.
 - Native review remains pending admission of the refuter result. This is not
   native approval.
+- The `1.2` safety, self-conformance, and reference-routing changes have static
+  verification only; live behavioral runs for the new rules are not yet recorded.
 
 ## Change log
 
+- `1.2`: aligned frontmatter `name` to `intake`; moved untrusted-input, no-follow
+  link check, URL network consent, redaction, and closed G7 fallback into `SKILL.md`;
+  wired `assets/stack-signals.json`; removed orphan `Recommended depth` and
+  `references/companion-index.md`; added executable Unicode scan commands and
+  agent-state audit checks to `references/skill-style-guide.md`.
 - `1.1`: G1 now points at `references/skill-style-guide.md` section 13.1 as the single
   security audit procedure, and the `recreate` plan records technical grounding.
 - `1.0`: first declared version.

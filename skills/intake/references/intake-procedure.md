@@ -1,6 +1,19 @@
 # Intake procedure
 
-Detail for `SKILL.md`. Read this before assigning a verdict.
+Detail for `SKILL.md`. Read this before inspecting local paths or assigning a verdict.
+
+## 0. Preflight: no-follow path check (local candidates)
+
+Before reading a local candidate file or directory, check for symbolic links, junctions, or reparse points without following them:
+
+1. Drop any trailing slash first. Check the candidate path and its components without following links:
+   - Linux/macOS: `test -L <path>`
+   - PowerShell: `(Get-Item <path>).LinkType` (catches symlinks and junctions)
+2. If the candidate is a directory, list links inside it without following them:
+   - Linux/macOS: `find <target> -type l`
+   - PowerShell: `Get-ChildItem <target> -Recurse -Force -Attributes ReparsePoint`
+3. User-approved candidate paths outside the target workspace are permitted for read-only inspection when they pass this check. Read only unlinked paths; skip and report any linked path.
+4. If no host tool can run the check, ask the user to confirm no links exist along or inside the path, or to run the check; otherwise stop with `Status: PARTIAL`.
 
 ## 1. Extract the contract
 
@@ -25,6 +38,7 @@ Authors omit what was obvious to them. Check each one against project evidence:
 - Writes: to the project, to a global directory, or outside both.
 - Dependencies on another skill by name or by path.
 - Assumed architecture, folder layout, and naming conventions.
+- When the candidate actually touches a technology listed in `../assets/stack-signals.json`, consult its `detect` signals and `expect` items to verify project evidence for those technologies (never invent prerequisites for technologies the candidate does not require).
 
 For each assumption, separate its source from the project's evidence. Cite the candidate
 requirement, or explain the necessary capability it entails. If neither exists, omit the

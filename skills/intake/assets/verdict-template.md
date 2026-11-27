@@ -1,6 +1,6 @@
 # Verdict template
 
-Return this shape. Keep the order. Omit no section; write `none found` or `unknown`
+Lead with 2–3 lines summarizing the candidate, verdict, `Status`, and any decision needed, then return this shape. Keep the order. Omit no section; write `none found` or `unknown`
 rather than deleting one.
 
 ```markdown
@@ -71,7 +71,6 @@ under procedure section 4 item 3, rather than relying on a shared verdict label>
 - Drop (`optional` / `unsafe-block`): <what and why>
 - Consumers at risk: <other skills, commands, or scripts that read the artifacts this change touches>
 - Technical grounding: <authoritative specs, official documentation, or standards to consult; `unknown` when none can be named>
-- Recommended depth: <Simple | Complex | Professional>
 - Body size: <candidate measurement and method, or unknown>; corrected size: not-applicable (v1 is read-only)
 
 This section is an inline plan and preservation map, not a corrected skill or a saved file.
