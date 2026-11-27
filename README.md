@@ -14,9 +14,10 @@ Sin prosa de relleno ni manuales de autoayuda para modelos de lenguaje: cada car
 
 ---
 
-### Evaluación de Skills
+### Evaluación y Autoría de Skills
 
-* [**`skill-intake`**](skills/intake/): Evalúa si una skill externa encaja en tu proyecto y en la colección que ya usas. Revisa requisitos, duplicaciones y conflictos, y justifica el veredicto con evidencia. Es de solo lectura: no instala, adapta ni modifica archivos.
+* [**`intake`**](skills/intake/): Evalúa si una skill externa encaja en tu proyecto y en la colección que ya usas. Revisa requisitos, duplicaciones y conflictos, y justifica el veredicto con evidencia. Es de solo lectura: no instala, adapta ni modifica archivos.
+* [**`lab`**](skills/lab/): Crea, audita en seguridad y mejora skills propias. Solo se activa al invocarla por nombre, muestra el borrador o diff con su mapa de preservación y pide aprobación antes de escribir. Para decidir si adoptar una skill externa, usa `intake`.
 
 ---
 
