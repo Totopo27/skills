@@ -89,6 +89,13 @@ Before reporting a verdict:
    mismatch with a cited project requirement may support adaptation; an unknown
    deciding requirement needs evidence, not a speculative G7 plan.
 
+### Gate G1: security audit
+
+For G1, and for any candidate treated as untrusted input, apply `skill-style-guide.md`,
+section 13.1. That section is the only security audit procedure: it defines the six axes,
+the full-execution-path rule, the invisible-character search, the reachability rule, and
+the concealment exception. Do not restate it here; report the search used and its result.
+
 ### Normative conformance
 
 Use the applicable guide selected by `SKILL.md`. Record applicable MUST findings

@@ -1,15 +1,15 @@
 ---
 name: skill-intake
-description: "Trigger: evaluate skill, adapt skill, adopt this skill, foreign skill. Judge a candidate skill against project evidence and the installed set."
+description: "Trigger: evaluate skill, adopt this skill, foreign skill. Judges candidates against project evidence and installed skills; recreate returns a plan, not an edit."
 license: MIT
 metadata:
-  author: "unknown"
-  version: "1.0"
+  author: "Luis Araya / Totopo27"
+  version: "1.1"
 ---
 
 ## Activation Contract
 
-Use when the user supplies a skill, prompt, or tool description from outside the project and asks whether it fits, whether to install it, or how to adapt it. Accept a path, a URL to read, or pasted text.
+Use when the user supplies a skill, prompt, or tool description from outside the project and asks whether it fits, whether to install it, or what adapting it would involve. Accept a path, a URL to read, or pasted text.
 
 This skill is read-only. It never installs, writes, copies, or edits a skill, and never changes project files. A request to evaluate never authorizes adaptation: a `recreate` verdict is a plan, not an edit.
 
@@ -51,6 +51,7 @@ Apply this table in order; the first supported match wins. This is the authorita
 
 Return the verdict block: candidate identity, extracted contract, assumptions marked met/unmet/missing, collisions, verdict, deciding evidence, and for `recreate` what to keep, change, and drop.
 
+Report in the user's conversation language; keep quoted candidate text and verdict tokens verbatim.
 Report only what inspection confirmed. List unverified items explicitly. End with `Status: SUCCESS | PARTIAL | FAILED`.
 
 ## References

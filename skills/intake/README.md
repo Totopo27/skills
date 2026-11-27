@@ -1,7 +1,7 @@
 # skill-intake
 
-A read-only skill evaluator, declared version 1.0, with supporting procedures,
-templates, and documented validation limits.
+A read-only skill evaluator, declared version 1.1, with supporting procedures,
+templates, license, and documented validation limits.
 
 ## Start here
 
@@ -10,6 +10,7 @@ templates, and documented validation limits.
 | [SKILL.md](SKILL.md) | Active skill entry point, rules, and ordered decision gates |
 | [references/](references/) | Decision procedure, normative style guide, contract tests, and companion index |
 | [assets/](assets/) | Verdict template and stack signals |
+| [LICENSE](LICENSE) | MIT license text for this package |
 
 The skill evaluates a supplied candidate against project evidence and a selected
 comparison set. It does not install, adapt, copy, or edit that candidate.
@@ -22,21 +23,32 @@ Review its evidence and verdict before acting on its recommendation.
   evaluations and a bounded independent PASS.
 - Those evaluations used mixed models. They do not establish statistical
   reliability, all-gate coverage, or correctness of every response detail.
+- Activation was re-tested on 2026-11-19 after the description rewrite: one positive, one
+  negative and one sensitive-effect case passed on a single host. Load events were not
+  captured natively in that run; the record states what the evidence does and does not
+  support.
 - Native review remains pending admission of the refuter result. This is not
   native approval.
-- The provider issue and request for supported non-destructive recovery were
-  published in [Gentle AI issue #5769, occurrence comment](https://github.com/Gentleman-Programming/gentle-ai/issues/5769#issuecomment-7025979462).
 
-See [contract tests](references/contract-tests.md) for observed results and
-unverified cases. Raw validation records are retained privately; they are not
-included in this publication.
+## Change log
+
+- `1.1`: G1 now points at `references/skill-style-guide.md` section 13.1 as the single
+  security audit procedure, and the `recreate` plan records technical grounding.
+- `1.0`: first declared version.
 
 ## Installation and privacy
 
-Use the root `SKILL.md`, `assets/`, and `references/`. Historical fixtures,
-captured responses, and runtime records are not required to use the skill.
+Install this skill by selecting the root `SKILL.md`, `assets/`, and `references/`
+(plus `LICENSE`). Historical fixtures, captured responses, and runtime records are
+not required to use the skill and must not be copied into a runtime's skills folder.
 
-The local `test-results/` archive is excluded by this folder's `.gitignore`.
-It is not a portable test runner and must not be recursively installed or
-published. Published documentation omits local workspace paths and session
-identifiers.
+See [contract tests](references/contract-tests.md) for observed results and
+unverified cases. Raw validation records are retained privately outside this
+repository; published documentation omits local workspace paths, private target
+names, and session identifiers. Any local `test-results/` folder is excluded by
+this directory's `.gitignore`.
+
+## License
+
+MIT. The full text is in [LICENSE](LICENSE), and it is the same grant declared by the
+`license` field in `SKILL.md` frontmatter.

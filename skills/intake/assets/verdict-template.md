@@ -70,6 +70,8 @@ under procedure section 4 item 3, rather than relying on a shared verdict label>
 - Change (`adapt-and-preserve`): <presentation, runtime assumptions, commands>
 - Drop (`optional` / `unsafe-block`): <what and why>
 - Consumers at risk: <other skills, commands, or scripts that read the artifacts this change touches>
+- Technical grounding: <authoritative specs, official documentation, or standards to consult; `unknown` when none can be named>
+- Recommended depth: <Simple | Complex | Professional>
 - Body size: <candidate measurement and method, or unknown>; corrected size: not-applicable (v1 is read-only)
 
 This section is an inline plan and preservation map, not a corrected skill or a saved file.
@@ -85,5 +87,7 @@ Status: SUCCESS | PARTIAL | FAILED
 ## Status values
 
 - `SUCCESS`: every section completed from confirmed evidence.
-- `PARTIAL`: verdict reached, but one or more sections rest on named missing evidence.
+- `PARTIAL`: verdict reached, but at least one input the verdict depends on rests on
+  named missing evidence. A `missing` row that this report explicitly rules
+  non-deciding does not by itself force `PARTIAL`.
 - `FAILED`: the candidate could not be read, or no verdict was possible.
