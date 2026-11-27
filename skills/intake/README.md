@@ -32,8 +32,10 @@ Review its evidence and verdict before acting on its recommendation.
   support.
 - Native review remains pending admission of the refuter result. This is not
   native approval.
-- The `1.2` safety, self-conformance, and reference-routing changes have static
-  verification only; live behavioral runs for the new rules are not yet recorded.
+- The `1.2.1` safety and ambiguous-routing suite passed 6 of 6 cases on 2026-11-27
+  (`opencode v2.3.0 / Windows`, `openai/gpt-6.1-sol`, isolated synthetic fixtures,
+  native `skill` tool calls captured, 26/26 monitored files unchanged). Multi-host and
+  multi-model repeatability for `1.2.1` remains unverified.
 
 ## Change log
 
