@@ -21,6 +21,14 @@
       "skills": [
         "escribe-humano"
       ]
+    },
+    {
+      "title": "Evaluación y Autoría de Skills",
+      "description": "Skills para evaluar la adopción de skills externas y crear, auditar o mejorar skills propias.",
+      "skills": [
+        "intake",
+        "lab"
+      ]
     }
   ]
 }
