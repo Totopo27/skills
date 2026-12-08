@@ -1,10 +1,10 @@
 ---
 name: escribe-humano
-description: "Trigger: escribe-humano, redacción humana, texto sin aroma a IA, narrativa humana. Preserva voz y elimina fórmulas y artefactos mecánicos."
+description: "Trigger: escribe-humano, redacción humana, texto sin aroma a IA, narrativa humana, PR/issue humano. Preserva voz y elimina fórmulas en prosa o texto técnico."
 license: Apache-2.0
 metadata:
   author: "Gustavo"
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Escribe Humano
@@ -17,6 +17,7 @@ Cargar esta skill cuando:
 - El usuario invoque `escribe-humano`, `redacción humana`, `narrativa humana` o pida eliminar aroma a IA.
 - Se redacten textos narrativos, ensayísticos, periodísticos o creativos.
 - Se refactorice documentación o copy para remover clichés sintácticos de modelos de lenguaje.
+- Se redacten o revisen PRs, code reviews, triaje de issues, commits o postulaciones técnicas en GitHub/OSS.
 
 ## Hard Rules
 
@@ -26,7 +27,7 @@ Cargar esta skill cuando:
 4. **Tipografía legítima**: No elimines rayas, comillas curvas, elipsis o viñetas por considerarlas huellas de IA. Corrige únicamente abuso, inconsistencia o petición explícita.
 5. **Código y destinos intactos**: Preserva URLs, código, citas textuales, nombres propios y terminología técnica. Antes de usar el limpiador, declara los fragmentos literales con `--protect`; solo URLs y código se detectan automáticamente.
 6. **Afirmación honesta**: La limpieza reduce artefactos y fórmulas; nunca promete autoría humana, indetectabilidad ni un resultado en detectores externos.
-7. **Reglas por modo**: Aplica StoryScope solo a narrativa. No impongas anacronías, subtramas, diálogo o finales abiertos a ensayo, periodismo, documentación o copy.
+7. **Reglas por modo**: Aplica StoryScope solo a narrativa. No impongas anacronías, subtramas, diálogo o finales abiertos a ensayo, periodismo, documentación, copy o interacciones técnicas (GitHub/PR/issue).
 
 ## Decision Gates
 
@@ -35,6 +36,7 @@ Cargar esta skill cuando:
 | **Narrativa** | Cargar `references/storyscope.md`; usar conflicto, temporalidad y ambivalencia cuando sirvan a la obra. | Convertir rasgos estadísticos en obligaciones o fórmulas nuevas. |
 | **Ensayo / periodismo** | Tesis o foco claros, evidencia atribuible y transiciones motivadas. | Moraleja redundante, conectores automáticos y fuentes inventadas. |
 | **Documentación** | Precisión, secuencia verificable y terminología estable. | Anacronías, ambigüedad deliberada y variación que perjudique comprensión. |
+| **Técnico / GitHub (PR, review, issue)** | Cargar `references/github-technical.md`; síntoma → causa raíz → evidencia (`archivo:línea`, comando) en tono par-a-par y en el idioma del repo destino. | Halagos o cierres ceremoniales, veredictos sin permisos de mantenedor, pruebas no corridas y anacronías. |
 | **Copy / redes** | Audiencia, canal, voz y llamada a la acción autorizada. | Engagement bait, grandilocuencia y experiencias personales fabricadas. |
 | **Edición de borrador** | Cargar `references/mechanical-cleanup.md`; proteger contenido literal antes de limpiar. | Reescritura léxica indiscriminada. |
 
@@ -57,6 +59,7 @@ Cargar esta skill cuando:
 
 - [StoryScope Evidence and Taxonomy](references/storyscope.md): Datos empíricos, métricas y taxonomía del estudio arXiv:2604.03136.
 - [Perfil de voz](references/voice-profile.md): Audiencia, registro, límites y evidencia autorizada.
+- [Modo técnico y GitHub](references/github-technical.md): Reglas para PRs, code reviews, triaje de issues, commits y postulaciones OSS.
 - [Limpieza mecánica](references/mechanical-cleanup.md): Uso y límites del limpiador conservador.
 - [Léxico español](references/spanish-lexicon.json): Señales contextuales y sustituciones seguras editables.
 - [Edición del léxico](references/lexicon-authoring.md): Cargar antes de añadir o modificar reglas; define validación, ejemplos y contraejemplos.

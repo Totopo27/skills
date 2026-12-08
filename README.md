@@ -10,7 +10,7 @@ Sin prosa de relleno ni manuales de autoayuda para modelos de lenguaje: cada car
 
 ### Redacción y Estilo
 
-* [**`escribe-humano`**](skills/escribe-humano/): Contrato de runtime basado en la taxonomía empírica de StoryScope (arXiv:2604.03136). Erradica los vicios estructurales de los LLMs: moralejas al cierre, somatizaciones de manual (pechos oprimidos, nudos en la garganta), causalidad lineal estricta y adjetivación corporativa vacía.
+* [**`escribe-humano`**](skills/escribe-humano/): Contrato de runtime (v2.1) para redactar y editar preservando la voz del autor, con StoryScope acotado a narrativa, limpieza mecánica conservadora (`scripts/humanize.mjs`) y modo técnico para PRs, code reviews e issues en GitHub/OSS.
 
 ---
 
