@@ -1,41 +1,27 @@
-# Skills para Agentes y LLMs
+# Skills para agentes de IA
 
-Instrucciones de ejecución directa, compuertas de control (*decision gates*) y documentación de soporte para asistentes y agentes de código (OpenCode, Claude Code, Pi, Codex).
+[![Formato: SKILL.md](https://img.shields.io/badge/Formato-SKILL.md-0288D1.svg)](#anatomía-de-una-skill)
+[![Redacción: escribe-humano](https://img.shields.io/badge/Redacci%C3%B3n-escribe--humano-6A1B9A.svg)](skills/escribe-humano/)
+[![Evaluación: intake](https://img.shields.io/badge/Evaluaci%C3%B3n-intake-00897B.svg)](skills/intake/)
+[![Autoría: lab](https://img.shields.io/badge/Autor%C3%ADa-lab-E65100.svg)](skills/lab/)
+[![Naming: 6 etapas](https://img.shields.io/badge/Naming-6%20etapas-2E7D32.svg)](docs/NAMING_WORKFLOW.md)
 
-Sin prosa de relleno ni manuales de autoayuda para modelos de lenguaje: cada carpeta contiene archivos `SKILL.md` con reglas duras y criterios de salida que el agente debe cumplir antes de responder.
+Una colección para editar sin perder la voz del autor, decidir qué skills incorporar y desarrollar nombres de marca. Cada `SKILL.md` indica qué debe comprobar el agente, qué debe entregar y cuándo necesita una decisión tuya.
 
----
+![Dictamen de intake: no incorporar notice-summary porque existing-summary ya produce el mismo tipo de resumen.](docs/intake-evaluacion.svg)
 
-## Skills Disponibles
-
-### Redacción y Estilo
-
-* [**`escribe-humano`**](skills/escribe-humano/): Contrato de runtime (v2.1) para redactar y editar preservando la voz del autor, con StoryScope acotado a narrativa, limpieza mecánica conservadora (`scripts/humanize.mjs`) y modo técnico para PRs, code reviews e issues en GitHub/OSS.
-
----
-
-### Evaluación y Autoría de Skills
-
-* [**`intake`**](skills/intake/): Evalúa si una skill externa encaja en tu proyecto y en la colección que ya usas. Revisa requisitos, duplicaciones y conflictos, y justifica el veredicto con evidencia. Es de solo lectura: no instala, adapta ni modifica archivos.
-* [**`lab`**](skills/lab/): Crea, audita en seguridad y mejora skills propias. Solo se activa al invocarla por nombre, muestra el borrador o diff con su mapa de preservación y pide aprobación antes de escribir. Para decidir si adoptar una skill externa, usa `intake`.
+En esta [prueba de `intake`](skills/intake/references/contract-tests.md), el agente comparó lo que pedían las dos skills, no solo sus nombres. El dictamen fue `reject` por propósito duplicado (G2). `intake` recomienda; no instala ni modifica archivos.
 
 ---
 
-### Framework de Naming para Marcas
+## Elige por tarea
 
-Metodología de seis etapas consecutivas para crear nombres de producto o empresa, blindar su registro de marca y defenderlos frente a objeciones de clientes.
-
-| Fase | Skill | Objetivo de Ejecución |
-| :--- | :--- | :--- |
-| **0. Fondo** | [**`naming-research-fondo`**](skills/naming-research-fondo/) | Extrae la visión del negocio a 5 años, el arquetipo de cliente y la propuesta de valor según el modelo de Kenichi Ohmae. |
-| **0. Forma** | [**`naming-research-forma`**](skills/naming-research-forma/) | Rastrea raíces grecolatinas, jerga técnica sectorial y expresiones urbanas vivas. |
-| **1. Brief** | [**`naming-brief`**](skills/naming-brief/) | Sintetiza fondo y forma en un documento base y exige confirmación explícita del usuario antes de crear nombres. |
-| **2. Divergencia** | [**`naming-divergence`**](skills/naming-divergence/) | Genera una lista larga de 70 candidatos a través de seis motores morfológicos y semánticos, sin filtro inicial. |
-| **3. Filtro** | [**`naming-filter`**](skills/naming-filter/) | Reduce la lista a un rango de 10 a 15 opciones evaluadas en aislamiento visual monocrómico sobre plantilla A5. |
-| **4. Clearing** | [**`naming-clearing`**](skills/naming-clearing/) | Comprueba clases en la Clasificación de Niza, resultados limpios en la página 1 de Google, dominios web y colisiones lingüísticas. |
-| **5. Pitch** | [**`naming-pitch`**](skills/naming-pitch/) | Arma el documento de presentación con argumentos de psicología cognitiva (simbolismo fonético, fluidez) y desactiva reparos del cliente usando la lista de 70 descartes como prueba de trabajo. |
-
-*El diagrama de flujo completo y los criterios de corte de cada etapa están detallados en [docs/NAMING_WORKFLOW.md](docs/NAMING_WORKFLOW.md).*
+| Quiero… | Por dónde empezar | Qué obtengo |
+| --- | --- | --- |
+| Editar un texto sin perder mi voz | [`escribe-humano`](skills/escribe-humano/) | Una edición que conserva el tono del original, también en comentarios de revisión, PRs e issues. |
+| Decidir si incorporar una skill externa | [`intake`](skills/intake/) | Un dictamen con evidencia sobre lo que aporta, lo que duplica y los requisitos que impone. |
+| Crear o mejorar una skill propia | [`lab`](skills/lab/) | Un borrador o diff que indica qué comportamiento se conserva. Tú lo apruebas antes de que se escriba. |
+| Encontrar y presentar un nombre de marca | [Flujo de naming](docs/NAMING_WORKFLOW.md) | Del brief a 70 candidatos y una selección de 10–15. El proceso ayuda a detectar posibles conflictos antes de la revisión legal. |
 
 ---
 

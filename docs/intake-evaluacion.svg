@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 388" width="1000" height="388" role="img" aria-labelledby="title desc" lang="es">
+  <title id="title">¿Vale la pena añadir esta skill?</title>
+  <desc id="desc">En una prueba de intake, notice-summary y existing-summary ofrecían el mismo tipo de resumen. Aunque tenían nombres distintos, se rechazó la candidata por duplicar una capacidad existente.</desc>
+  <style>
+    text { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f3f2fc }
+    .label { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 15px; letter-spacing: 1.4px; fill: #bbb5ff }
+    .body { font-size: 19px; fill: #c6c8d7 }
+    .name { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 21px }
+  </style>
+  <rect width="1000" height="388" rx="14" fill="#10121b"/>
+  <text x="40" y="41" class="label" font-weight="700">SKILLS</text>
+  <text x="960" y="41" class="label" text-anchor="end">01 / EVALUACIÓN</text>
+  <path d="M40 60H960" stroke="#393b50"/>
+  <text x="40" y="105" class="label">INTAKE</text>
+  <text x="38" y="161" font-size="43" font-weight="700">¿Vale la pena</text>
+  <text x="38" y="211" font-size="43" font-weight="700">añadir esta skill?</text>
+  <text x="40" y="267" class="body">El nombre es distinto.</text>
+  <text x="40" y="296" class="body">¿También lo es el trabajo que hace?</text>
+  <rect x="483" y="83" width="477" height="277" rx="13" fill="#191b28" stroke="#3c3e53"/>
+  <text x="510" y="118" class="label">CANDIDATA</text>
+  <text x="510" y="149" class="name">notice-summary</text>
+  <text x="510" y="187" class="label">YA EN LA COLECCIÓN</text>
+  <text x="510" y="218" class="name">existing-summary</text>
+  <path d="M510 238H933" stroke="#414359"/>
+  <text x="510" y="279" font-size="26" font-weight="700" style="fill:#ffc385">No incorporar</text>
+  <text x="510" y="312" class="body">Ambas producen el mismo tipo de resumen.</text>
+  <text x="510" y="340" class="label">G2 / PROPÓSITO DUPLICADO</text>
+</svg>
