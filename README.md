@@ -56,3 +56,9 @@ cp -r skills/* ~/.agents/skills/
 # O en el caso específico de Claude Code:
 cp -r skills/* ~/.claude/skills/
 ```
+
+---
+
+## Licencia
+
+Salvo indicación distinta en un subdirectorio, este repositorio se distribuye bajo la licencia [Apache-2.0](LICENSE). Las skills [`intake`](skills/intake/LICENSE) y [`lab`](skills/lab/LICENSE) conservan su licencia MIT propia.
